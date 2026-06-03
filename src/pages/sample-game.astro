@@ -2,6 +2,7 @@
 import Landing from '../layouts/Landing.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const contact = 'mailto:directxmaniac@gmail.com?subject=HxEngine%20inquiry';
 
 const mechanics = [
   { title: 'Momentum Movement', body: 'Acceleration-based horizontal movement with air control — tuned through the gameplay framework.' },
@@ -31,10 +32,8 @@ const shots = [
         input and physics fit together in a real HxEngine project.
       </p>
       <div class="lp-hero-cta">
-        <a class="lp-btn lp-btn-primary" href={base + '/docs/getting-started'}>Build It Yourself</a>
-        <a class="lp-btn lp-btn-ghost" href="https://github.com/DirectXManiac/HxEngine" target="_blank" rel="noopener">
-          ★ Engine on GitHub
-        </a>
+        <a class="lp-btn lp-btn-primary" href={base + '/docs'}>Read the Docs</a>
+        <a class="lp-btn lp-btn-ghost" href={contact}>Contact Developer</a>
       </div>
 
       <div class="lp-shot lp-media">
@@ -92,10 +91,10 @@ const shots = [
   <section class="lp-wrap">
     <div class="lp-cta">
       <h2>Want to build something like this?</h2>
-      <p>The Getting Started guide walks you from a clean clone to a running scene.</p>
+      <p>HxEngine is in private development. Browse the docs, or reach out for early access.</p>
       <div class="lp-cta-row">
-        <a class="lp-btn lp-btn-primary" href={base + '/docs/getting-started'}>Get Started</a>
-        <a class="lp-btn lp-btn-ghost" href={base + '/docs'}>Browse the Docs</a>
+        <a class="lp-btn lp-btn-primary" href={base + '/docs'}>Browse the Docs</a>
+        <a class="lp-btn lp-btn-ghost" href={contact}>Contact Developer</a>
       </div>
     </div>
   </section>

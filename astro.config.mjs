@@ -26,13 +26,6 @@ export default defineConfig({
         './src/styles/brand.css',
         './src/styles/starlight-theme.css',
       ],
-      social: [
-        {
-          icon: 'github',
-          label: 'GitHub',
-          href: 'https://github.com/DirectXManiac/HxEngine',
-        },
-      ],
       sidebar: [
         {
           label: 'Overview',

@@ -15,11 +15,16 @@ This guide takes you from a clean clone to a running editor.
 A Vulkan backend is on the roadmap; today the engine runs on Windows / D3D11.
 :::
 
-## Clone and build
+## Get access
+
+HxEngine is currently in **private development**. Source access is granted on request —
+[contact the developer](mailto:directxmaniac@gmail.com?subject=HxEngine%20access) for early access.
+
+## Build
+
+Once you have the source, build the solution:
 
 ```powershell
-git clone https://github.com/DirectXManiac/HxEngine.git
-cd HxEngine
 dotnet build HxEngine.sln
 ```
 

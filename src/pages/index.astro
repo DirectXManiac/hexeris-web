@@ -2,6 +2,7 @@
 import Landing from '../layouts/Landing.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const contact = 'mailto:directxmaniac@gmail.com?subject=HxEngine%20inquiry';
 
 const tech = [
   ['Runtime', '.NET 9 · C# 13'],
@@ -29,9 +30,9 @@ const features = [
     icon: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5',
   },
   {
-    title: 'Node-Graph Toolchain',
-    body: 'Visual node graphs for materials and gameplay logic, with a level-script and coroutine runtime underneath.',
-    icon: 'M6 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 5h8a4 4 0 0 1 4 4v6',
+    title: 'Custom Materials',
+    body: 'An HLSL editor with syntax highlighting and live preview, plus a material-instance system and dynamic material parameters.',
+    icon: 'M3 5h18v14H3zM3 9h18M9 13l-2 2 2 2M14 13l2 2-2 2',
   },
   {
     title: 'Animation & Storyboard',
@@ -64,20 +65,13 @@ const systems = [
         an Avalonia editor, Jolt physics and a node-graph toolchain. No black boxes.
       </p>
       <div class="lp-hero-cta">
-        <a class="lp-btn lp-btn-primary" href={base + '/docs/getting-started'}>Get Started</a>
-        <a
-          class="lp-btn lp-btn-ghost"
-          href="https://github.com/DirectXManiac/HxEngine"
-          target="_blank"
-          rel="noopener"
-        >
-          ★ View on GitHub
-        </a>
+        <span class="lp-btn lp-btn-primary lp-btn-soon" aria-disabled="true">Coming Soon</span>
+        <a class="lp-btn lp-btn-ghost" href={contact}>Contact Developer</a>
       </div>
 
       <div class="lp-shot">
-        <span class="lp-shot-tag">EDITOR · SPLASH</span>
-        <img src={base + '/brand/HxEngine-splash-bg-1920x1080.png'} alt="HxEngine viewport" />
+        <span class="lp-shot-tag">HXEDITOR</span>
+        <img src={base + '/screenshots/editor-hero.png'} alt="The HxEngine editor" />
       </div>
     </div>
   </header>
@@ -155,13 +149,11 @@ const systems = [
   <!-- CTA -->
   <section class="lp-wrap">
     <div class="lp-cta">
-      <h2>Start building today.</h2>
-      <p>Clone the engine, open the editor and ship your first scene in minutes.</p>
+      <h2>HxEngine is launching soon.</h2>
+      <p>The engine is in private development. Want early access or a closer look? Reach out.</p>
       <div class="lp-cta-row">
-        <a class="lp-btn lp-btn-primary" href={base + '/docs/getting-started'}>Read the Docs</a>
-        <a class="lp-btn lp-btn-ghost" href="https://github.com/DirectXManiac/HxEngine" target="_blank" rel="noopener">
-          Clone on GitHub
-        </a>
+        <span class="lp-btn lp-btn-primary lp-btn-soon" aria-disabled="true">Coming Soon</span>
+        <a class="lp-btn lp-btn-ghost" href={contact}>Contact Developer</a>
       </div>
     </div>
   </section>
