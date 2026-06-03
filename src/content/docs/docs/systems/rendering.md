@@ -1,33 +1,66 @@
 ---
 title: Rendering
-description: HxEngine's deferred, physically based renderer on Direct3D 11.
+description: HxEngine's deferred + forward, physically based renderer on Direct3D 11, with a deep post-processing stack.
 ---
 
-HxEngine renders with a **deferred, physically based (PBR)** pipeline on
-**Direct3D 11**, accessed through the Vortice bindings. Rendering code is written
-against the **RHI** (render hardware interface), not the D3D11 backend directly.
+HxEngine renders with a **deferred + forward, physically based (PBR)** pipeline on
+**Direct3D 11** (via Vortice). Rendering code is written against an internal **RHI**
+(render hardware interface), keeping the door open for future backends.
 
-## Pipeline overview
+## Frame pipeline
 
-1. **Geometry pass** — opaque geometry is rendered into a G-buffer (albedo, normals,
-   material parameters, depth).
-2. **Lighting pass** — lights are accumulated against the G-buffer using a physically
-   based BRDF, in HDR.
-3. **Post-processing** — tone mapping and screen-space effects run over the HDR result.
+Each camera is rendered through a fixed sequence of passes:
 
-## RHI abstraction
+1. **Shadow pass** — cascaded shadow maps (4 cascades) for directional light, plus
+   cube-map shadows for point lights.
+2. **G-Buffer pass** — opaque geometry into multiple render targets + depth, including a
+   velocity buffer (for TAA / motion blur) and a Hi-Z depth chain (for SSR / AO).
+3. **Deferred lighting** — Cook-Torrance PBR, up to 16 dynamic lights.
+4. **Sky pass** — procedural Rayleigh + Mie atmospheric scattering.
+5. **Forward pass** — transparent geometry and VFX.
+6. **Post-processing** — a configurable HDR effect chain (see below).
+7. **Editor overlays** — selection outline, gizmos, debug draw and grid.
 
-The renderer never calls D3D11 APIs directly. It targets `Hx.Graphics.RHI`, and
-`Hx.Graphics.D3D11` provides the implementation. This is what keeps a future Vulkan
-backend possible without rewriting the pipeline.
+## Post-processing stack
+
+Post-processing runs in HDR before the final tone-map to LDR. The chain is configurable;
+available effects include:
+
+- **Auto-exposure / eye adaptation** — luminance-driven exposure.
+- **Bloom** — threshold → multi-level downsample → blur → upsample.
+- **Tone mapping** — ACES filmic (also Reinhard / filmic variants) + gamma.
+- **Color grading.**
+- **Screen-space reflections (SSR)** — Hi-Z–assisted ray marching with roughness blend.
+- **Depth of field** — circle-of-confusion based, with bokeh/hex blur.
+- **Motion blur** — using the velocity buffer.
+- **God rays / light shafts** — radial sun-shaft pass.
+- **Fog.**
+- **Chromatic aberration**, **vignette**, **film grain**.
+- **Anti-aliasing** — TAA (velocity-based), with FXAA as a fallback.
+- **Custom [post-process materials](/docs/systems/materials#material-domains)** — write
+  your own screen-space effect in HLSL.
+
+## Threaded rendering
+
+The game thread builds an immutable frame snapshot; a dedicated render thread records
+command buffers and presents:
+
+```
+Game thread:   build frame  →  submit snapshot
+Render thread: execute  →  record command buffers  →  present
+```
+
+## Culling & spatial indexing
+
+A SAH-built **BVH** drives frustum culling for larger scenes, with a linear scan for
+small ones, and per-cascade culling for shadows.
 
 ## Shaders
 
-Shaders are authored in **HLSL**. Post-process effect constant buffers share a global
-namespace with the common shader includes, so effect-specific names are used to avoid
-collisions (e.g. prefix per effect rather than reusing generic names).
+Shaders are authored in **HLSL** (Shader Model 5.0). Materials plug custom HLSL into the
+pipeline through the [material system](/docs/systems/materials).
 
-:::note[Reference]
-The authoritative rendering docs live in `Docs/Systems/Rendering.md` and
-`Docs/Architecture/RenderRefactoring/` in the repository.
+:::tip
+Looking for the full render-graph and shader API? That's covered in the engine
+documentation that ships with access — [get in touch](mailto:directxmaniac@gmail.com?subject=HxEngine%20access).
 :::

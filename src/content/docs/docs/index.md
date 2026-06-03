@@ -15,7 +15,7 @@ inspectable and yours to extend.
 - **Jolt physics** through JoltPhysicsSharp — rigid bodies, collisions, character controllers.
 - **Gameplay framework** — entities, components, prefabs, level scripts and coroutines.
 - **Animation** — skeletal animation, curves and a storyboard timeline.
-- **Audio** — XAudio2 playback with NWaves DSP.
+- **Audio** — a C# software mixer over MiniAudio, with NWaves DSP and 3D positional audio.
 - **Tooling** — node graphs, terrain, foliage, VFX/particles and an in-editor MCP server.
 
 ## Architecture at a glance
@@ -38,6 +38,6 @@ See [Architecture](/docs/architecture) for the full picture.
 - Curious how a system works? Browse the [Engine Systems](/docs/systems).
 
 :::note
-The docs are a living reference and grow alongside the engine. If a page is thin,
-the corresponding system card in the repo's `Docs/` is usually the deepest source.
+HxEngine is in private development. These docs are a public overview of what the engine
+does; hands-on, API-level guides are provided with engine access.
 :::

@@ -40,8 +40,8 @@ A few architectural choices shape the engine:
   Dock.Avalonia vendored for stability (*ADR-004*).
 
 :::note
-The authoritative architecture decision records live in the repo under
-`Docs/Decisions/`. The summaries above are a snapshot.
+These are summaries. The full architecture decision records are part of the engine
+documentation provided with access.
 :::
 
 ## Render hardware interface (RHI)

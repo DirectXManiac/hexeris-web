@@ -1,29 +1,38 @@
 ---
 title: Animation
-description: Skeletal animation, animation curves and the storyboard timeline.
+description: Skeletal animation, animation graphs, montages and a storyboard timeline.
 ---
 
-HxEngine's animation system covers skeletal animation and a **storyboard timeline**
-for authoring sequences in the editor.
+HxEngine's animation system covers skeletal animation driven by **animation graphs**,
+one-shot **montages**, and an editor **storyboard timeline** for sequencing.
 
 ## Skeletal animation
 
-Skinned meshes are driven by skeletal animation clips. Animation curves control
-properties over time and are editable inline in the inspector.
+Skinned meshes are animated through a skeleton and an animation controller. Animation
+clips are bound to a **skeleton** (not a specific mesh), so a clip plays on any mesh that
+shares the skeleton. Skinning runs on the GPU.
+
+## Animation graphs
+
+A two-level **AnimGraph** drives the final pose:
+
+- A **pose graph** blends and layers animation.
+- **State machines** with states, transitions and conditions control which animation
+  plays, parameterised at runtime (e.g. a `Speed` parameter).
+
+## Montages & notifies
+
+- **Montages** play a one-shot animation with blend in/out over the base pose.
+- **Notifies** fire events on a clip's timeline — built-ins include playing a sound or
+  spawning a VFX, and you can register your own.
 
 ## Storyboard timeline
 
-The storyboard is a timeline editor for sequencing animation and events:
+The editor's **storyboard** sequences animation and events on a timeline, with keyframe
+editing, multi-select, marquee selection and full undo/redo — useful for cutscenes and
+scripted moments.
 
-- Keyframe editing with **multi-select** and **marquee** selection.
-- Full **undo / redo**.
-- Leaf tracks for things like voice lines and camera shake.
-- Drag-and-drop binding of entities to timeline slots.
-
-It's a good example of an editor tool built directly on the engine's animation and
-node-graph systems.
-
-:::note[Reference]
-See `Docs/Plans/StoryboardAndAnimation.md` and `Docs/Design/Animation/` in the
-repository for design detail.
+:::tip
+The AnimGraph authoring guide ships with the engine —
+[request access](mailto:directxmaniac@gmail.com?subject=HxEngine%20access).
 :::

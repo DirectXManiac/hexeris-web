@@ -1,40 +1,38 @@
 ---
 title: Engine Systems
-description: Overview of HxEngine's subsystems — rendering, physics, animation, audio and more.
+description: Overview of HxEngine's subsystems — rendering, materials, physics, animation, audio, VFX and more.
 ---
 
-HxEngine is a collection of focused subsystems built on the core runtime. This section
-documents how each one works and how to use it.
+HxEngine is a collection of focused subsystems built on a shared core runtime. This
+section is a **capability overview** — what each system does. Hands-on, API-level guides
+ship with the engine itself.
 
 ## Core systems
 
-| System | Status | Notes |
-|--------|:------:|-------|
-| Entity / Component | ✅ | ECS-like object model |
-| Assets | ✅ | Import, serialization, references |
-| [Rendering](/docs/systems/rendering) | ✅ | Deferred PBR on D3D11 |
-| [Physics](/docs/systems/physics) | ✅ | Jolt via JoltPhysicsSharp |
-| [Animation](/docs/systems/animation) | ✅ | Skeletal animation + storyboard |
-| [Audio](/docs/systems/audio) | ✅ | XAudio2 + NWaves DSP |
-| VFX / Particles | ✅ | GPU-driven particles |
-| Modeling | ✅ | Mesh editing & generation |
-| Terrain | ✅ | Heightmap terrain |
-| Foliage | ✅ | Instanced foliage scattering |
-| Prefabs | ✅ | Reusable entity templates |
-| Node Graph | ✅ | Materials & gameplay logic |
-| Coroutines | ✅ | Time-sliced logic |
-| Level Script | ✅ | Per-level scripting |
-| MCP Server | ✅ | In-editor automation server |
-| TileMap | 🔨 | In progress |
+| System | Notes |
+|--------|-------|
+| Entity / Component | UE-style component model (not a pure ECS), with a slot-based world |
+| Assets | GUID-based asset management, async loading, hot paths and placeholders |
+| [Rendering](/docs/systems/rendering) | Deferred + forward PBR on Direct3D 11 |
+| [Materials](/docs/systems/materials) | Master materials, HLSL editor, instances & dynamic parameters |
+| [Physics](/docs/systems/physics) | Jolt rigid bodies, characters and queries |
+| [Animation](/docs/systems/animation) | Skeletal animation, AnimGraphs, montages, storyboard |
+| [Audio](/docs/systems/audio) | C# software mixer over MiniAudio + NWaves DSP |
+| [VFX & Particles](/docs/systems/vfx) | GPU-compute particles with modular emitters |
+| Modeling | In-engine mesh editing and generation |
+| Terrain & Foliage | Heightmap terrain with instanced foliage scattering |
+| Prefabs | `.hxasset` entity+component hierarchies — instantiate at runtime, or save a selection as a prefab; edited in an isolated preview world |
+| Node Graph | Generic visual graph framework (powers AnimGraph and more) |
+| Coroutines & Level Script | Time-sliced logic and per-level scripting |
 
 ## Editor systems
 
-| System | Status |
-|--------|:------:|
-| Editor | ✅ |
-| Inspector | ✅ |
+| System | Notes |
+|--------|-------|
+| Editor | Dockable Avalonia editor with play-in-editor |
+| Inspector | Component & property editing with custom editors |
 
 :::note
-This is a curated overview. The deepest, always-current documentation lives in the
-repository under `Docs/Systems/` and `Docs/Design/`.
+HxEngine is in private development. These pages describe the engine's capabilities;
+deeper, hands-on documentation is provided with engine access.
 :::

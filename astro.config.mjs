@@ -31,15 +31,7 @@ export default defineConfig({
           label: 'Overview',
           items: [
             { label: 'Introduction', slug: 'docs' },
-            { label: 'Getting Started', slug: 'docs/getting-started' },
             { label: 'Architecture', slug: 'docs/architecture' },
-          ],
-        },
-        {
-          label: 'Guides',
-          items: [
-            { label: 'Your First Project', slug: 'docs/guides/first-project' },
-            { label: 'Editor Tour', slug: 'docs/guides/editor-tour' },
           ],
         },
         {
@@ -47,9 +39,28 @@ export default defineConfig({
           items: [
             { label: 'Overview', slug: 'docs/systems' },
             { label: 'Rendering', slug: 'docs/systems/rendering' },
+            { label: 'Materials', slug: 'docs/systems/materials' },
             { label: 'Physics', slug: 'docs/systems/physics' },
             { label: 'Animation', slug: 'docs/systems/animation' },
             { label: 'Audio', slug: 'docs/systems/audio' },
+            { label: 'VFX & Particles', slug: 'docs/systems/vfx' },
+          ],
+        },
+        {
+          label: 'Guides',
+          items: [
+            { label: 'Getting Started', slug: 'docs/getting-started' },
+            { label: 'Editor Tour', slug: 'docs/guides/editor-tour' },
+            {
+              label: 'Your First Project',
+              slug: 'docs/guides/first-project',
+              badge: { text: 'Access', variant: 'caution' },
+            },
+            {
+              label: 'Scripting Basics',
+              slug: 'docs/guides/scripting',
+              badge: { text: 'Access', variant: 'caution' },
+            },
           ],
         },
       ],
