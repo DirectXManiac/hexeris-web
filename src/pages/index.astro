@@ -11,6 +11,7 @@ const tech = [
   ['Physics', 'Jolt'],
   ['Editor', 'Avalonia 11'],
   ['Audio', 'Software mixer'],
+  ['Tooling', 'AI · MCP'],
 ];
 
 const features = [
@@ -46,6 +47,29 @@ const features = [
   },
 ];
 
+const ai = [
+  {
+    title: 'C# code',
+    body: 'Gameplay is plain C#. Agents read, write and refactor it like any codebase.',
+    icon: 'M9 8l-4 4 4 4M15 8l4 4-4 4',
+  },
+  {
+    title: 'HLSL materials',
+    body: 'Shaders and materials are HLSL text — editable, diffable, generatable.',
+    icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
+  },
+  {
+    title: 'JSON-driven assets',
+    body: 'Scenes, prefabs and assets are human-readable JSON, edited in the editor.',
+    icon: 'M8 4c-2 0-2 3-2 4s0 2-2 2c2 0 2 1 2 2s0 4 2 4M16 4c2 0 2 3 2 4s0 2 2 2c-2 0-2 1-2 2s0 4-2 4',
+  },
+  {
+    title: 'MCP server in the editor',
+    body: 'A built-in MCP server lets AI tools drive the editor directly.',
+    icon: 'M4 5h16v6H4zM4 13h16v6H4zM7.5 8h.01M7.5 16h.01',
+  },
+];
+
 const systems = [
   'Entity / Component', 'Assets', 'Rendering', 'Physics', 'Animation',
   'Audio', 'VFX / Particles', 'Modeling', 'Terrain', 'Foliage',
@@ -59,6 +83,13 @@ const systems = [
   <header class="lp-hero">
     <div class="lp-wrap lp-hero-inner">
       <p class="lp-eyebrow">Hexeris · Game Engine</p>
+      <span class="lp-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z" />
+        </svg>
+        AI-friendly engine
+      </span>
       <h1>The <b>C#</b> game engine,<br />built for control.</h1>
       <p class="lp-lede">
         HxEngine is a from-scratch C# / .NET 9 engine — a deferred PBR renderer on Direct3D 11,
@@ -107,6 +138,36 @@ const systems = [
             <p>{f.body}</p>
           </article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- AI-Friendly -->
+  <section class="lp-section" id="ai">
+    <div class="lp-wrap">
+      <div class="lp-ai">
+        <div class="lp-ai-head">
+          <p class="lp-eyebrow">AI-Friendly</p>
+          <h2>Made with AI. Built to be <b>driven by AI</b>.</h2>
+          <p>
+            HxEngine is text and structure all the way down, so AI agents can read, write
+            and operate it — no opaque binary formats, no click-only workflows.
+          </p>
+        </div>
+        <div class="lp-ai-grid">
+          {ai.map((a) => (
+            <article class="lp-ai-card">
+              <div class="lp-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={a.icon} />
+                </svg>
+              </div>
+              <h3>{a.title}</h3>
+              <p>{a.body}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </section>

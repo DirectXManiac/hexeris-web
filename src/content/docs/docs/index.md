@@ -18,6 +18,19 @@ inspectable and yours to extend.
 - **Audio** — a C# software mixer over MiniAudio, with NWaves DSP and 3D positional audio.
 - **Tooling** — node graphs, terrain, foliage, VFX/particles and an in-editor MCP server.
 
+## AI-friendly by design
+
+HxEngine is **text and structure all the way down**, which makes it easy for AI agents to
+read, write and operate:
+
+- **C# code** — gameplay is plain C#, just like any codebase.
+- **HLSL materials** — shaders and materials are HLSL text: editable, diffable, generatable.
+- **JSON-driven assets** — scenes, prefabs and assets are human-readable JSON in the editor.
+- **MCP server inside the editor** — a built-in [MCP](https://modelcontextprotocol.io)
+  server lets AI tools drive the editor directly.
+
+*Made with AI. Built to be driven by AI.*
+
 ## Architecture at a glance
 
 HxEngine is organised in strict layers; lower layers never reference upper ones:
