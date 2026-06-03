@@ -1,0 +1,59 @@
+/* ──────────────────────────────────────────────────────────────
+   Map Starlight's design tokens onto the HxEngine brand palette.
+   Dark-first; the cyan-on-near-black look matches the Brand Kit.
+   ────────────────────────────────────────────────────────────── */
+:root {
+  --sl-font: var(--hx-font);
+  --sl-font-mono: var(--hx-font-mono);
+}
+
+:root[data-theme='dark'],
+:root {
+  /* Accent ramp */
+  --sl-color-accent-low: #0c2c3b;
+  --sl-color-accent: #1a6f96;
+  --sl-color-accent-high: #74e2ff;
+
+  /* Text + surfaces */
+  --sl-color-white: #f3f8fc;
+  --sl-color-gray-1: #e6eef6;
+  --sl-color-gray-2: var(--hx-text);
+  --sl-color-gray-3: var(--hx-muted);
+  --sl-color-gray-4: var(--hx-muted2);
+  --sl-color-gray-5: #1a2433;
+  --sl-color-gray-6: #111a26;
+  --sl-color-gray-7: #0c121d;
+  --sl-color-black: var(--hx-void);
+
+  --sl-color-bg: var(--hx-void);
+  --sl-color-bg-nav: rgba(10, 15, 24, 0.7);
+  --sl-color-bg-sidebar: var(--hx-ink2);
+  --sl-color-hairline: var(--hx-line);
+  --sl-color-hairline-light: var(--hx-line2);
+  --sl-color-text-accent: var(--hx-cyan-bright);
+}
+
+/* Light theme — symbol-on-light per Brand Kit guidance; keep it usable. */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d4eefb;
+  --sl-color-accent: #1a6f96;
+  --sl-color-accent-high: #0b3247;
+  --sl-color-text-accent: #1a6f96;
+}
+
+/* Code blocks & inline code get the cyan-tinted panel treatment */
+.sl-markdown-content code:not(:where(.not-content *)) {
+  color: var(--hx-cyan-bright);
+}
+
+/* Subtle honeycomb grid behind the page header, echoing the splash plate */
+.page > .main-frame {
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(53, 198, 244, 0.05), transparent 55%);
+}
+
+/* Site title weight to match the wordmark */
+.site-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}

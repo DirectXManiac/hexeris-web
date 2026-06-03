@@ -1,0 +1,102 @@
+---
+import Landing from '../layouts/Landing.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const mechanics = [
+  { title: 'Momentum Movement', body: 'Acceleration-based horizontal movement with air control — tuned through the gameplay framework.' },
+  { title: 'Jump & Dash', body: 'Responsive jump with coyote time, plus a directional dash on its own cooldown.' },
+  { title: 'Grappling Hook', body: 'Fire a hook to anchor points and swing across gaps — physics-driven via Jolt.' },
+  { title: 'Checkpoints', body: 'Death and respawn flow with a VFX sequence, handled by the game mode.' },
+];
+
+const shots = [
+  { id: 'level', label: 'Level / traversal' },
+  { id: 'hook', label: 'Grappling hook in action' },
+  { id: 'editor', label: 'Editing the level in HxEditor' },
+];
+---
+
+<Landing
+  title="SampleGame — Built with HxEngine"
+  description="SampleGame is a 2D side-scroller built on HxEngine: momentum movement, jump, dash and a grappling hook, driven by the gameplay framework and Jolt physics."
+>
+  <!-- Hero -->
+  <header class="lp-hero">
+    <div class="lp-wrap lp-hero-inner">
+      <p class="lp-eyebrow">Reference Project</p>
+      <h1>Sample<b>Game</b></h1>
+      <p class="lp-lede">
+        A 2D side-scroller that ships with the engine — the reference for how scenes, gameplay,
+        input and physics fit together in a real HxEngine project.
+      </p>
+      <div class="lp-hero-cta">
+        <a class="lp-btn lp-btn-primary" href={base + '/docs/getting-started'}>Build It Yourself</a>
+        <a class="lp-btn lp-btn-ghost" href="https://github.com/DirectXManiac/HxEngine" target="_blank" rel="noopener">
+          ★ Engine on GitHub
+        </a>
+      </div>
+
+      <div class="lp-shot lp-media">
+        <span class="lp-shot-tag">GAMEPLAY</span>
+        <img src={base + '/screenshots/sample-game-hero.png'} alt=""
+          onerror="this.style.display='none'" />
+        <span class="lp-ph">[ SAMPLEGAME HERO SHOT ]<br />drop public/screenshots/sample-game-hero.png</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mechanics -->
+  <section class="lp-section">
+    <div class="lp-wrap">
+      <div class="lp-section-head">
+        <p class="lp-eyebrow">Mechanics</p>
+        <h2>Small game, full stack.</h2>
+        <p>
+          SampleGame exercises the gameplay framework, input system, animation and Jolt physics —
+          the same systems you'd use for a full title.
+        </p>
+      </div>
+      <div class="lp-features">
+        {mechanics.map((m) => (
+          <article class="lp-card">
+            <h3>{m.title}</h3>
+            <p>{m.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="lp-section">
+    <div class="lp-wrap">
+      <div class="lp-section-head">
+        <p class="lp-eyebrow">Gallery</p>
+        <h2>Screenshots</h2>
+        <p>Drop images into <code>public/screenshots/</code> with the filenames below to replace these slots.</p>
+      </div>
+      <div class="lp-features">
+        {shots.map((s) => (
+          <div class="lp-media" style="aspect-ratio:16/10;">
+            <img src={`${base}/screenshots/sample-game-${s.id}.png`} alt={s.label}
+              onerror="this.style.display='none'" />
+            <span class="lp-ph">[ {s.label.toUpperCase()} ]<br />sample-game-{s.id}.png</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="lp-wrap">
+    <div class="lp-cta">
+      <h2>Want to build something like this?</h2>
+      <p>The Getting Started guide walks you from a clean clone to a running scene.</p>
+      <div class="lp-cta-row">
+        <a class="lp-btn lp-btn-primary" href={base + '/docs/getting-started'}>Get Started</a>
+        <a class="lp-btn lp-btn-ghost" href={base + '/docs'}>Browse the Docs</a>
+      </div>
+    </div>
+  </section>
+</Landing>

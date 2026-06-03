@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="150" viewBox="0 0 560 150">
+  
+  <g transform="translate(8,18) scale(1.14)"><g fill="none">
+    <defs><linearGradient id="hxTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13202f"></stop><stop offset="1" stop-color="#0b1622"></stop>
+    </linearGradient></defs>
+    <path d="M83 40 L66.5 68.58 L66.5 85.58 L83 57 Z" fill="#134c69"></path>
+    <path d="M66.5 68.58 L33.5 68.58 L33.5 85.58 L66.5 85.58 Z" fill="#0d3a52"></path>
+    <path d="M33.5 68.58 L17 40 L17 57 L33.5 85.58 Z" fill="#103f5a"></path>
+    <polygon points="66.5,11.42 83,40 66.5,68.58 33.5,68.58 17,40 33.5,11.42" fill="url(#hxTop)" stroke="#6fdcfb" stroke-width="1.8" stroke-linejoin="round"></polygon>
+    <polygon points="58.6,40 54.3,47.45 45.7,47.45 41.4,40 45.7,32.55 54.3,32.55" fill="#3fc9f4" fill-opacity="0.95" stroke="#6fdcfb" stroke-width="1.5" stroke-linejoin="round"></polygon>
+    <polygon points="71.59,47.5 67.29,54.95 58.69,54.95 54.39,47.5 58.69,40.05 67.29,40.05" fill="#35c6f4" fill-opacity="0.10" stroke="#6fdcfb" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"></polygon>
+    <polygon points="58.6,55 54.3,62.45 45.7,62.45 41.4,55 45.7,47.55 54.3,47.55" fill="#35c6f4" fill-opacity="0.10" stroke="#6fdcfb" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"></polygon>
+    <polygon points="45.61,47.5 41.31,54.95 32.71,54.95 28.41,47.5 32.71,40.05 41.31,40.05" fill="#35c6f4" fill-opacity="0.10" stroke="#6fdcfb" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"></polygon>
+    <polygon points="45.61,32.5 41.31,39.95 32.71,39.95 28.41,32.5 32.71,25.05 41.31,25.05" fill="#35c6f4" fill-opacity="0.10" stroke="#6fdcfb" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"></polygon>
+    <polygon points="58.6,25 54.3,32.45 45.7,32.45 41.4,25 45.7,17.55 54.3,17.55" fill="#35c6f4" fill-opacity="0.10" stroke="#6fdcfb" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"></polygon>
+    <polygon points="71.59,32.5 67.29,39.95 58.69,39.95 54.39,32.5 58.69,25.05 67.29,25.05" fill="#35c6f4" fill-opacity="0.10" stroke="#6fdcfb" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"></polygon>
+    <path d="M33.5 11.42 L66.5 11.42 L83 40" stroke="#a7eeff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"></path>
+  </g></g>
+  <text x="166" y="98" class="wm"><tspan class="hx">Hx</tspan><tspan class="en">Engine</tspan></text>
+</svg>

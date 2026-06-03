@@ -1,0 +1,34 @@
+/* ──────────────────────────────────────────────────────────────
+   HxEngine / Hexeris — brand tokens
+   Source of truth: Docs/Design/Branding (Brand Kit)
+   ────────────────────────────────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --hx-void: #070a10;
+  --hx-ink2: #0a0f18;
+  --hx-panel: #0c121d;
+  --hx-panel2: #0e1727;
+
+  /* Lines */
+  --hx-line: rgba(120, 165, 205, 0.12);
+  --hx-line2: rgba(120, 165, 205, 0.22);
+
+  /* Accent */
+  --hx-cyan: #35c6f4;
+  --hx-cyan-bright: #74e2ff;
+  --hx-cyan-deep: #1a6f96;
+
+  /* Text */
+  --hx-text: #d2dde9;
+  --hx-muted: #6f8398;
+  --hx-muted2: #4a5a6c;
+
+  /* Fonts */
+  --hx-font: 'Space Grotesk', system-ui, -apple-system, Segoe UI, sans-serif;
+  --hx-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --hx-maxw: 1160px;
+  --hx-radius: 14px;
+  --hx-radius-lg: 18px;
+}

@@ -1,0 +1,26 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<nav class="lp-nav">
+  <div class="lp-nav-inner">
+    <a class="lp-brand" href={base + '/'}>
+      <img src={base + '/brand/HxEngine-mark.svg'} alt="" />
+      <span><b>Hx</b>Engine</span>
+    </a>
+    <div class="lp-nav-links">
+      <a href={base + '/#features'}>Features</a>
+      <a href={base + '/#systems'}>Systems</a>
+      <a href={base + '/sample-game'}>Sample Game</a>
+      <a href={base + '/docs'}>Docs</a>
+      <a
+        class="lp-btn lp-btn-ghost"
+        href="https://github.com/DirectXManiac/HxEngine"
+        target="_blank"
+        rel="noopener"
+      >
+        GitHub →
+      </a>
+    </div>
+  </div>
+</nav>

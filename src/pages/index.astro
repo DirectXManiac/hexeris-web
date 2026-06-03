@@ -1,0 +1,168 @@
+---
+import Landing from '../layouts/Landing.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const tech = [
+  ['Runtime', '.NET 9 · C# 13'],
+  ['Graphics', 'D3D11 · HLSL'],
+  ['Lighting', 'Deferred PBR'],
+  ['Physics', 'Jolt'],
+  ['Editor', 'Avalonia 11'],
+  ['Audio', 'XAudio2'],
+];
+
+const features = [
+  {
+    title: 'Deferred PBR Renderer',
+    body: 'A physically based deferred pipeline on Direct3D 11 (Vortice) with HDR lighting, post-processing and HLSL shaders.',
+    icon: 'M3 13.5 12 4l9 9.5M5 12v7h14v-7',
+  },
+  {
+    title: 'Avalonia Editor',
+    body: 'A dockable, cross-platform editor built on Avalonia 11 and Dock.Avalonia — scene view, inspector, asset browser and more.',
+    icon: 'M3 4h18v16H3zM3 9h18M8 9v11',
+  },
+  {
+    title: 'Jolt Physics',
+    body: 'Rigid bodies, character controllers and collision via JoltPhysicsSharp — the same solver used in shipped AAA titles.',
+    icon: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5',
+  },
+  {
+    title: 'Node-Graph Toolchain',
+    body: 'Visual node graphs for materials and gameplay logic, with a level-script and coroutine runtime underneath.',
+    icon: 'M6 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 5h8a4 4 0 0 1 4 4v6',
+  },
+  {
+    title: 'Animation & Storyboard',
+    body: 'Skeletal animation, animation curves and a storyboard timeline with undo/redo, multi-select and keyframe editing.',
+    icon: 'M4 6h16M4 12h16M4 18h10M16 16l4 2-4 2z',
+  },
+  {
+    title: 'Audio Engine',
+    body: 'Low-latency playback on XAudio2 with NWaves DSP for effects and runtime signal processing.',
+    icon: 'M4 9v6h4l5 4V5L8 9zM17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13',
+  },
+];
+
+const systems = [
+  'Entity / Component', 'Assets', 'Rendering', 'Physics', 'Animation',
+  'Audio', 'VFX / Particles', 'Modeling', 'Terrain', 'Foliage',
+  'Prefabs', 'Node Graph', 'Coroutines', 'Level Script', 'MCP Server',
+  'TileMap', 'Editor', 'Inspector',
+];
+---
+
+<Landing>
+  <!-- Hero -->
+  <header class="lp-hero">
+    <div class="lp-wrap lp-hero-inner">
+      <p class="lp-eyebrow">Hexeris · Game Engine</p>
+      <h1>The <b>C#</b> game engine,<br />built for control.</h1>
+      <p class="lp-lede">
+        HxEngine is a from-scratch C# / .NET 9 engine — a deferred PBR renderer on Direct3D 11,
+        an Avalonia editor, Jolt physics and a node-graph toolchain. No black boxes.
+      </p>
+      <div class="lp-hero-cta">
+        <a class="lp-btn lp-btn-primary" href={base + '/docs/getting-started'}>Get Started</a>
+        <a
+          class="lp-btn lp-btn-ghost"
+          href="https://github.com/DirectXManiac/HxEngine"
+          target="_blank"
+          rel="noopener"
+        >
+          ★ View on GitHub
+        </a>
+      </div>
+
+      <div class="lp-shot">
+        <span class="lp-shot-tag">EDITOR · SPLASH</span>
+        <img src={base + '/brand/HxEngine-splash-bg-1920x1080.png'} alt="HxEngine viewport" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Tech strip -->
+  <div class="lp-strip">
+    <div class="lp-strip-inner">
+      {tech.map(([k, v]) => (<span><b>{k}</b>{v}</span>))}
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="lp-section" id="features">
+    <div class="lp-wrap">
+      <div class="lp-section-head">
+        <p class="lp-eyebrow">Capabilities</p>
+        <h2>Everything an engine needs, written in C#.</h2>
+        <p>
+          A layered architecture — Foundation → Core → RHI → Rendering → Engine —
+          where lower layers never reach up. Every system is inspectable and yours to extend.
+        </p>
+      </div>
+      <div class="lp-features">
+        {features.map((f) => (
+          <article class="lp-card">
+            <div class="lp-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d={f.icon} />
+              </svg>
+            </div>
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Systems -->
+  <section class="lp-section" id="systems">
+    <div class="lp-wrap">
+      <div class="lp-section-head">
+        <p class="lp-eyebrow">Subsystems</p>
+        <h2>One engine, many systems.</h2>
+        <p>From asset pipeline to terrain, foliage and an in-editor MCP server — the pieces are already in place.</p>
+      </div>
+      <div class="lp-chips">
+        {systems.map((s) => (<span class="lp-chip"><span>◆</span>{s}</span>))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample Game -->
+  <section class="lp-section" id="sample-game">
+    <div class="lp-wrap lp-split">
+      <div>
+        <p class="lp-eyebrow">Built with HxEngine</p>
+        <h2>SampleGame</h2>
+        <p>
+          A 2D side-scroller that ships with the engine — momentum movement, jump, dash and a
+          grappling hook, driven by the gameplay framework, input system and Jolt physics.
+          It's the reference for how a real project comes together.
+        </p>
+        <a class="lp-btn lp-btn-primary" href={base + '/sample-game'}>Explore SampleGame</a>
+      </div>
+      <div class="lp-media">
+        <img src={base + '/screenshots/sample-game-hero.png'} alt=""
+          onerror="this.style.display='none'" />
+        <span class="lp-ph">[ SAMPLEGAME SCREENSHOT ]<br />drop public/screenshots/sample-game-hero.png</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="lp-wrap">
+    <div class="lp-cta">
+      <h2>Start building today.</h2>
+      <p>Clone the engine, open the editor and ship your first scene in minutes.</p>
+      <div class="lp-cta-row">
+        <a class="lp-btn lp-btn-primary" href={base + '/docs/getting-started'}>Read the Docs</a>
+        <a class="lp-btn lp-btn-ghost" href="https://github.com/DirectXManiac/HxEngine" target="_blank" rel="noopener">
+          Clone on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+</Landing>
